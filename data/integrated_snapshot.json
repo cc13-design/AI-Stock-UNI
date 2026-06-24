@@ -1,0 +1,51 @@
+{
+  "asOf": "2026-06-24T09:45:00+08:00",
+  "mode": "mock-data-adapter",
+  "market": {
+    "phase": "重新擴張",
+    "phaseCode": "RE_EXPANSION",
+    "pressureScore": 33.93,
+    "breadthScore": 58.65,
+    "riskAppetiteScore": 61.16,
+    "trendScore": 75.36,
+    "summary": "市場壓力下降，風險偏好回升，主線集中於火性與 AI 相關供應鏈。基調偏多，但不適合無條件追高。"
+  },
+  "sectors": [
+    { "name": "散熱", "element": "火/金", "score": 83.18, "flow": 78.2, "stage": "領漲擴散", "change": 2.82 },
+    { "name": "半導體", "element": "火/金", "score": 74.08, "flow": 68.4, "stage": "轉強觀察", "change": 1.96 },
+    { "name": "光通訊", "element": "火/水", "score": 64.95, "flow": 61.1, "stage": "轉強觀察", "change": 1.24 },
+    { "name": "金融", "element": "金/土", "score": 49.02, "flow": 44.2, "stage": "中性輪動", "change": 0.31 },
+    { "name": "生技醫療", "element": "木/水", "score": 46.13, "flow": 39.8, "stage": "中性輪動", "change": -0.12 },
+    { "name": "營建", "element": "土/金", "score": 32.48, "flow": 27.6, "stage": "轉弱修正", "change": -0.85 },
+    { "name": "航運", "element": "水/金", "score": 26.7, "flow": 22.9, "stage": "資金撤退", "change": -1.34 }
+  ],
+  "stocks": [
+    { "ticker": "3017", "name": "奇鋐", "sector": "散熱", "price": 982, "change": 3.1, "aiScore": 83.92, "riskScore": 29.4, "signal": "核心強勢", "elementMix": { "fire": 40, "metal": 35, "water": 25, "wood": 0, "earth": 0 } },
+    { "ticker": "2330", "name": "台積電", "sector": "半導體", "price": 1035, "change": 1.4, "aiScore": 82.13, "riskScore": 31.2, "signal": "核心強勢", "elementMix": { "fire": 60, "metal": 25, "earth": 15, "wood": 0, "water": 0 } },
+    { "ticker": "3665", "name": "貿聯-KY", "sector": "高速傳輸", "price": 915, "change": 2.2, "aiScore": 77.81, "riskScore": 34.8, "signal": "轉強觀察", "elementMix": { "fire": 35, "metal": 30, "water": 25, "earth": 10, "wood": 0 } },
+    { "ticker": "2454", "name": "聯發科", "sector": "IC 設計", "price": 1420, "change": 0.9, "aiScore": 74.88, "riskScore": 37.5, "signal": "轉強觀察", "elementMix": { "fire": 55, "water": 25, "metal": 20, "wood": 0, "earth": 0 } }
+  ],
+  "wuxing": {
+    "cycle": "下元九紫離火運",
+    "year": "丙午年",
+    "month": "乙未月",
+    "dominantQi": "火",
+    "elementScores": [
+      { "element": "火", "score": 92.45, "state": "favored_cycle_pressure" },
+      { "element": "土", "score": 65.35, "state": "constructive_cycle_pressure" },
+      { "element": "木", "score": 58.5, "state": "neutral_cycle_pressure" },
+      { "element": "水", "score": 36.5, "state": "stressed_cycle_pressure" },
+      { "element": "金", "score": 35.45, "state": "stressed_cycle_pressure" }
+    ]
+  },
+  "reports": [
+    { "type": "market", "title": "每日市場晨報", "confidence": 82, "status": "ready" },
+    { "type": "stock", "title": "台積電 AI 研究報告", "confidence": 79, "status": "ready" },
+    { "type": "sector", "title": "產業輪動報告", "confidence": 76, "status": "ready" }
+  ],
+  "backtests": [
+    { "id": "H01", "name": "火旺月份，火性產業是否強於大盤", "winRate": 63.4, "avgReturn": 2.18, "samples": 142, "verdict": "PROMISING" },
+    { "id": "H02", "name": "高檔廣度背離是否預示修正", "winRate": 58.7, "avgReturn": -1.46, "samples": 96, "verdict": "WATCHLIST" },
+    { "id": "H03", "name": "產業排名前 3 是否具備延續性", "winRate": 61.2, "avgReturn": 1.83, "samples": 218, "verdict": "PROMISING" }
+  ]
+}

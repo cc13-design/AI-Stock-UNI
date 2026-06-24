@@ -1,0 +1,11 @@
+[
+  { "ticker": "2330", "name": "台積電", "market": "TW", "sector": "半導體", "element": "火/金/土" },
+  { "ticker": "2454", "name": "聯發科", "market": "TW", "sector": "IC 設計", "element": "火/水/金" },
+  { "ticker": "3017", "name": "奇鋐", "market": "TW", "sector": "散熱", "element": "火/金/水" },
+  { "ticker": "4991", "name": "環宇-KY", "market": "TW", "sector": "化合物半導體", "element": "火/金" },
+  { "ticker": "2455", "name": "全新", "market": "TW", "sector": "砷化鎵 / 光通訊", "element": "火/水/金" },
+  { "ticker": "3665", "name": "貿聯-KY", "market": "TW", "sector": "高速傳輸", "element": "火/金/水" },
+  { "ticker": "6488", "name": "環球晶", "market": "TW", "sector": "矽晶圓", "element": "火/土/金" },
+  { "ticker": "6166", "name": "凌華", "market": "TW", "sector": "工業電腦", "element": "火/金/土" },
+  { "ticker": "6859", "name": "伯特光", "market": "TW", "sector": "光學 / 光通訊", "element": "火/水/金" }
+]

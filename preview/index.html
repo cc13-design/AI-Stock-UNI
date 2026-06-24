@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Stock Universe v2 · Phase 10 Deployment Ready</title>
+  <style>
+    :root{
+      --bg:#090a0b;
+      --panel:rgba(255,255,255,.085);
+      --panel-strong:rgba(255,255,255,.13);
+      --line:rgba(255,255,255,.18);
+      --line-strong:rgba(255,255,255,.34);
+      --text:#f5f2ed;
+      --muted:rgba(245,242,237,.62);
+      --soft:rgba(245,242,237,.34);
+      --champagne:#d7c6aa;
+      --dark:#101113;
+      --shadow:0 30px 90px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.13);
+      --radius:30px;
+    }
+    *{box-sizing:border-box}
+    html{height:100%;background:#000;color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC",Arial,sans-serif;}
+    body{min-height:100%;margin:0;background:
+      radial-gradient(circle at 74% 9%,rgba(215,198,170,.20),transparent 24%),
+      radial-gradient(circle at 7% 18%,rgba(255,255,255,.13),transparent 18%),
+      linear-gradient(135deg,#070809,#17181a 42%,#08090a);
+      overflow-x:hidden;
+    }
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:
+      linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+      background-size:72px 72px;mask-image:linear-gradient(to bottom,rgba(0,0,0,.8),transparent 88%);}
+    body:after{content:"";position:fixed;inset:-20%;background:radial-gradient(ellipse at center,transparent 35%,rgba(0,0,0,.68) 72%);pointer-events:none;}
+    .page{position:relative;z-index:1;max-width:1880px;margin:0 auto;padding:30px;}
+    .shell{display:grid;grid-template-columns:300px 1fr;gap:24px;min-height:calc(100vh - 60px)}
+    .glass{border:1px solid var(--line);background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.055));box-shadow:var(--shadow);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);}
+    .sidebar{border-radius:34px;padding:28px;position:sticky;top:30px;height:calc(100vh - 60px);display:flex;flex-direction:column;gap:22px;overflow:hidden}
+    .sidebar:after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(255,255,255,.22),transparent 25%,transparent 75%,rgba(255,255,255,.08));pointer-events:none;opacity:.7}
+    .brand{display:flex;align-items:center;gap:14px;position:relative;z-index:1}.mark{width:54px;height:54px;border-radius:18px;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.45),rgba(255,255,255,.08) 42%,rgba(255,255,255,.03));border:1px solid var(--line);display:grid;place-items:center;font-weight:700;letter-spacing:.05em}.brand-title{font-size:15px;letter-spacing:.22em;line-height:1.35}.brand-sub{font-size:11px;color:var(--muted);letter-spacing:.28em;margin-top:4px}
+    .nav{display:grid;gap:10px;position:relative;z-index:1}.nav button{border:1px solid transparent;background:transparent;color:var(--muted);padding:15px 14px;border-radius:18px;text-align:left;font-size:14px;display:flex;align-items:center;gap:12px}.nav button.active{color:var(--text);background:linear-gradient(90deg,rgba(245,242,237,.28),rgba(245,242,237,.08));border-color:rgba(255,255,255,.24);box-shadow:0 0 34px rgba(245,242,237,.12), inset 0 1px 0 rgba(255,255,255,.18)}.icon{width:22px;height:22px;border-radius:8px;border:1px solid rgba(255,255,255,.35);display:inline-grid;place-items:center;color:#fff;font-size:11px}.side-card{position:relative;z-index:1;margin-top:auto;padding:20px;border-radius:22px;border:1px solid var(--line);background:rgba(255,255,255,.06)}
+    .mono{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--muted)}.side-card p{color:var(--muted);line-height:1.75;margin:12px 0 0;font-size:14px}.dotline{display:flex;align-items:center;gap:12px;margin-top:18px;color:var(--soft);font-size:12px;letter-spacing:.26em}.pulse{width:10px;height:10px;border-radius:999px;background:#fff;box-shadow:0 0 18px #fff}
+    .main{display:flex;flex-direction:column;gap:22px;min-width:0}.topbar{height:66px;border-radius:999px;padding:8px;display:flex;align-items:center;justify-content:space-between;gap:12px}.tabs{display:flex;gap:6px;min-width:0;overflow:auto}.tabs span{white-space:nowrap;border-radius:999px;padding:14px 22px;color:var(--muted);font-size:13px}.tabs span.active{color:#fff;background:rgba(0,0,0,.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}.actions{display:flex;gap:12px}.circle{width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.06);display:grid;place-items:center;color:var(--text)}
+    .hero{position:relative;border-radius:34px;overflow:hidden;min-height:455px;padding:44px;background:linear-gradient(135deg,rgba(255,255,255,.15),rgba(255,255,255,.055))}.hero:before{content:"";position:absolute;inset:0;background:
+      radial-gradient(circle at 74% 46%,rgba(215,198,170,.26),transparent 25%),
+      linear-gradient(to bottom,rgba(0,0,0,.02),rgba(0,0,0,.42));pointer-events:none}.hero-grid{position:absolute;inset:34% 0 0;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:50px 50px;transform:perspective(620px) rotateX(58deg) translateY(-60px);transform-origin:top center;opacity:.72}.city{position:absolute;inset:24% 4% 6%;display:flex;align-items:flex-end;justify-content:center;gap:10px;filter:drop-shadow(0 24px 40px rgba(0,0,0,.5))}.tower{width:clamp(18px,3.2vw,60px);border-radius:4px 4px 0 0;background:linear-gradient(180deg,rgba(255,255,255,.4),rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 0 26px rgba(215,198,170,.12)}.tower:nth-child(1){height:82px}.tower:nth-child(2){height:126px}.tower:nth-child(3){height:72px}.tower:nth-child(4){height:168px}.tower:nth-child(5){height:112px}.tower:nth-child(6){height:220px}.tower:nth-child(7){height:142px}.tower:nth-child(8){height:192px}.tower:nth-child(9){height:92px}.tower:nth-child(10){height:150px}.tower:after{content:"";display:block;height:100%;background:repeating-linear-gradient(to bottom,transparent 0 12px,rgba(255,255,255,.32) 13px 15px,transparent 16px 23px);opacity:.58}.hero-content{position:relative;z-index:2;max-width:660px}.phase{display:inline-flex;align-items:center;gap:12px;border:1px solid var(--line);background:rgba(255,255,255,.08);border-radius:999px;padding:9px 14px;margin-bottom:22px;color:var(--muted)}.phase .pulse{width:8px;height:8px}.hero h1{font-size:clamp(44px,5.5vw,82px);line-height:.95;letter-spacing:-.07em;margin:0 0 18px}.hero p{font-size:17px;line-height:1.9;color:rgba(245,242,237,.72);margin:0;max-width:620px}.hero-btn{margin-top:32px;display:inline-flex;align-items:center;gap:14px;padding:14px 22px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.09);color:#fff;text-decoration:none}.floating-badge{position:absolute;right:42px;top:38px;z-index:3;padding:15px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);backdrop-filter:blur(18px);font-size:13px;color:var(--muted)}
+    .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.card{border-radius:24px;padding:24px;min-height:150px;position:relative;overflow:hidden}.card:after{content:"";position:absolute;inset:auto -20% -50% 10%;height:90%;background:radial-gradient(ellipse at center,rgba(255,255,255,.14),transparent 60%);pointer-events:none}.card h3{font-size:12px;letter-spacing:.34em;color:var(--muted);text-transform:uppercase;margin:0 0 22px}.value{font-size:38px;letter-spacing:-.05em;font-weight:600}.note{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.6}.mini{height:36px;margin-top:18px;background:linear-gradient(90deg,rgba(255,255,255,.1),rgba(255,255,255,.45),rgba(255,255,255,.08));border-radius:99px;opacity:.65;mask:linear-gradient(90deg,#000 0,#000 100%)}
+    .lower{display:grid;grid-template-columns:1fr 1.12fr 1.15fr;gap:16px}.panel{border-radius:26px;padding:24px;min-height:230px}.panel-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.panel-title h2{font-size:17px;letter-spacing:.22em;text-transform:uppercase;margin:0}.pill{border:1px solid var(--line);padding:9px 14px;border-radius:999px;color:var(--muted);font-size:12px}.pipeline{display:grid;gap:12px}.step{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:12px;border-radius:18px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.1)}.step-num{width:34px;height:34px;border-radius:12px;background:rgba(255,255,255,.12);display:grid;place-items:center}.step small{color:var(--muted)}.ok{color:#fff}.warn{color:var(--champagne)}.bars{display:grid;gap:15px}.bar{display:grid;grid-template-columns:140px 1fr 48px;align-items:center;gap:10px;color:var(--muted);font-size:13px}.track{height:9px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}.fill{height:100%;border-radius:inherit;background:linear-gradient(90deg,rgba(255,255,255,.2),rgba(245,242,237,.82));box-shadow:0 0 18px rgba(245,242,237,.2)}.code{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;border-radius:18px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.1);padding:16px;color:rgba(245,242,237,.75);line-height:1.7;font-size:12px;white-space:pre-wrap}.footer{padding:18px 4px;color:var(--soft);font-size:12px;letter-spacing:.22em;text-transform:uppercase}
+    @media(max-width:1100px){.page{padding:18px}.shell{grid-template-columns:1fr}.sidebar{position:relative;height:auto}.topbar{height:auto;border-radius:28px;align-items:flex-start}.metrics{grid-template-columns:repeat(2,1fr)}.lower{grid-template-columns:1fr}.city{opacity:.65}.hero{min-height:560px}.hero-content{max-width:100%}}
+    @media(max-width:640px){.page{padding:12px}.sidebar{display:none}.topbar{position:sticky;top:10px;z-index:5;padding:8px;border-radius:24px}.tabs{gap:4px}.tabs span{padding:12px 14px;font-size:12px}.actions{display:none}.hero{border-radius:28px;padding:26px;min-height:520px}.floating-badge{position:relative;right:auto;top:auto;display:inline-flex;margin-bottom:16px}.hero h1{font-size:48px}.hero p{font-size:15px}.metrics{grid-template-columns:1fr 1fr;gap:12px}.card{padding:18px;border-radius:22px;min-height:134px}.card h3{font-size:10px;letter-spacing:.24em}.value{font-size:31px}.panel{padding:20px;border-radius:24px}.panel-title h2{font-size:13px}.bar{grid-template-columns:86px 1fr 36px}.city{inset:34% 0 8%;gap:4px}.tower{width:24px}.footer{padding-bottom:80px}}
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="shell">
+      <aside class="sidebar glass">
+        <div class="brand"><div class="mark">AS</div><div><div class="brand-title">AI STOCK<br/>UNIVERSE v2</div><div class="brand-sub">PHASE 10</div></div></div>
+        <nav class="nav">
+          <button class="active"><span class="icon">▦</span>Deployment Console</button>
+          <button><span class="icon">DB</span>Database Layer</button>
+          <button><span class="icon">⟳</span>Cron Refresh</button>
+          <button><span class="icon">API</span>API Health</button>
+          <button><span class="icon">◇</span>Freshness Watch</button>
+          <button><span class="icon">↗</span>Vercel Ready</button>
+        </nav>
+        <div class="side-card">
+          <div class="mono">Adapter Mode</div>
+          <p>Phase 10 已加入 mock / database 雙模式。設為 database 後，API 將改走 Supabase / PostgreSQL repository layer。</p>
+          <div class="dotline"><span class="pulse"></span> DEPLOYMENT READY</div>
+        </div>
+      </aside>
+      <section class="main">
+        <div class="topbar glass">
+          <div class="tabs"><span class="active">Dashboard</span><span>Database</span><span>Freshness</span><span>Cron</span><span>API Routes</span><span>Deploy</span></div>
+          <div class="actions"><div class="circle">⌕</div><div class="circle">◌</div><div class="circle">⚙</div></div>
+        </div>
+        <div class="hero glass">
+          <div class="hero-grid"></div>
+          <div class="city" aria-hidden="true"><div class="tower"></div><div class="tower"></div><div class="tower"></div><div class="tower"></div><div class="tower"></div><div class="tower"></div><div class="tower"></div><div class="tower"></div><div class="tower"></div><div class="tower"></div></div>
+          <div class="floating-badge">DATA_ADAPTER_MODE · mock / database</div>
+          <div class="hero-content">
+            <div class="phase"><span class="pulse"></span>PHASE 10 · DATABASE / CRON / DEPLOYMENT</div>
+            <h1>AI Stock<br/>Universe</h1>
+            <p>Phase 10 把前端雛形推進到可部署架構：加入環境變數契約、資料庫 repository、Supabase adapter、資料新鮮度 API、受保護的排程刷新路由，以及 Vercel 部署檢查清單。</p>
+            <a class="hero-btn" href="#pipeline">Explore Deployment Pipeline →</a>
+          </div>
+        </div>
+        <div class="metrics">
+          <article class="card glass"><h3>Adapter</h3><div class="value">2 Modes</div><div class="note">mock / database 可切換</div><div class="mini"></div></article>
+          <article class="card glass"><h3>Database</h3><div class="value">SQL</div><div class="note">migration_phase10.sql</div><div class="mini"></div></article>
+          <article class="card glass"><h3>Cron</h3><div class="value">07:30</div><div class="note">daily-refresh route</div><div class="mini"></div></article>
+          <article class="card glass"><h3>Freshness</h3><div class="value">API</div><div class="note">system health monitor</div><div class="mini"></div></article>
+        </div>
+        <div class="lower" id="pipeline">
+          <article class="panel glass">
+            <div class="panel-title"><h2>Deployment Pipeline</h2><span class="pill">Ready</span></div>
+            <div class="pipeline">
+              <div class="step"><div class="step-num">1</div><div><b>Environment Contract</b><br/><small>.env.example + adapter mode</small></div><div class="ok">●</div></div>
+              <div class="step"><div class="step-num">2</div><div><b>Database Migration</b><br/><small>stocks, prices, snapshots, jobs</small></div><div class="ok">●</div></div>
+              <div class="step"><div class="step-num">3</div><div><b>Repository Layer</b><br/><small>server-side Supabase client</small></div><div class="ok">●</div></div>
+              <div class="step"><div class="step-num">4</div><div><b>Cron Refresh</b><br/><small>protected endpoint placeholder</small></div><div class="warn">●</div></div>
+            </div>
+          </article>
+          <article class="panel glass">
+            <div class="panel-title"><h2>System Readiness</h2><span class="pill">Phase 10</span></div>
+            <div class="bars">
+              <div class="bar"><span>Next.js App</span><div class="track"><div class="fill" style="width:92%"></div></div><b>92</b></div>
+              <div class="bar"><span>DB Layer</span><div class="track"><div class="fill" style="width:78%"></div></div><b>78</b></div>
+              <div class="bar"><span>Cron Route</span><div class="track"><div class="fill" style="width:72%"></div></div><b>72</b></div>
+              <div class="bar"><span>Freshness</span><div class="track"><div class="fill" style="width:84%"></div></div><b>84</b></div>
+              <div class="bar"><span>Deploy Gates</span><div class="track"><div class="fill" style="width:88%"></div></div><b>88</b></div>
+            </div>
+          </article>
+          <article class="panel glass">
+            <div class="panel-title"><h2>API Surface</h2><span class="pill">Internal</span></div>
+            <div class="code">GET /api/data/health
+GET /api/system/freshness
+GET /api/stocks?market=TW
+GET /api/prices/daily?ticker=2330
+GET /api/cron/daily-refresh
+
+DATA_ADAPTER_MODE=mock | database
+CRON_SECRET=required in production</div>
+          </article>
+        </div>
+        <div class="footer">AI STOCK UNIVERSE v2 · PHASE 10 · DATABASE / CRON / DEPLOYMENT READY</div>
+      </section>
+    </section>
+  </main>
+</body>
+</html>
