@@ -1,0 +1,34 @@
+{
+  "default_provider": "twse_openapi",
+  "providers": [
+    {
+      "id": "twse_openapi",
+      "label": "TWSE OpenAPI",
+      "market": "TW",
+      "data_types": ["daily_prices", "market_index"],
+      "base_url": "https://openapi.twse.com.tw/v1",
+      "endpoints": {
+        "daily_prices": "/exchangeReport/STOCK_DAY_ALL",
+        "market_index": "/exchangeReport/MI_INDEX"
+      },
+      "requires_key": false,
+      "role": "primary_public_provider"
+    },
+    {
+      "id": "csv_fallback",
+      "label": "CSV / JSON Fallback Provider",
+      "market": "TW",
+      "data_types": ["daily_prices"],
+      "requires_key": false,
+      "role": "local_development_and_resilience"
+    },
+    {
+      "id": "fubon_marketdata",
+      "label": "Fubon Neo Market Data",
+      "market": "TW",
+      "data_types": ["intraday", "snapshot", "historical"],
+      "requires_key": true,
+      "role": "future_paid_provider"
+    }
+  ]
+}

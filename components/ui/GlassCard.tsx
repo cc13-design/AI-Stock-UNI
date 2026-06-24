@@ -1,22 +1,20 @@
 import type { ReactNode } from "react";
 
 type GlassCardProps = {
+  children?: ReactNode;
+  className?: string;
   title?: string;
   eyebrow?: string;
-  children: ReactNode;
-  className?: string;
 };
 
-export function GlassCard({ title, eyebrow, children, className = "" }: GlassCardProps) {
+export function GlassCard({ children, className = "", title, eyebrow }: GlassCardProps) {
   return (
-    <section className={`glass p-6 ${className}`}>
-      {(title || eyebrow) && (
-        <header className="mb-5 flex items-start justify-between gap-4">
-          <div>
-            {eyebrow && <div className="mono-label mb-2">{eyebrow}</div>}
-            {title && <h2 className="text-xl font-semibold tracking-[-0.03em] text-white">{title}</h2>}
-          </div>
-        </header>
+    <section className={`rounded-[28px] border border-white/10 bg-white/[0.055] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.35)] backdrop-blur-2xl ${className}`}>
+      {(eyebrow || title) && (
+        <div className="mb-4">
+          {eyebrow && <p className="text-[10px] uppercase tracking-[0.28em] text-zinc-500">{eyebrow}</p>}
+          {title && <h2 className="mt-1 text-lg font-semibold text-zinc-100">{title}</h2>}
+        </div>
       )}
       {children}
     </section>

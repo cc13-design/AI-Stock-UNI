@@ -1,6 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  experimental: {},
+  serverExternalPackages: ["@supabase/supabase-js"]
 };
 
 export default nextConfig;

@@ -1,54 +1,91 @@
-# AI Stock Universe v2 - Phase 10
+# AI Stock Universe v2 — Phase 11
 
-Phase 10 prepares the app for database connection, scheduled refresh, and deployment.
+## Phase 11: Real Data Source Pipeline
 
-## Downloads
+This phase connects the deployment-ready Next.js architecture from Phase 10 to a real market-data pipeline.
 
-- ZIP package: `ai-stock-universe-v2-phase10.zip`
-- HTML preview: `ai_stock_universe_v2_phase10_deployment_ready.html`
-
-## What changed from Phase 9
-
-- Added `.env.example`
-- Added Supabase/PostgreSQL service client
-- Added repository layer
-- Added adapter switching by `DATA_ADAPTER_MODE`
-- Added `/api/system/freshness`
-- Added protected `/api/cron/daily-refresh`
-- Added `vercel.json` cron configuration
-- Added `database/migration_phase10.sql`
-- Added deployment checklist scripts
-
-## Local run
-
-```bash
-npm install
-npm run dev
-```
-
-## Environment
-
-```bash
-cp .env.example .env.local
-```
-
-Start with:
+The pipeline is designed to keep the app independent from any single data vendor:
 
 ```txt
-DATA_ADAPTER_MODE=mock
+Cron Route → Provider Registry → Source Adapter → Normalize → Validate → Upsert → Snapshot Calculators → Freshness API → Frontend
 ```
 
-Switch to:
+## What is included
 
 ```txt
+ai-stock-universe-v2-phase11/
+├─ app/api/cron/daily-refresh/route.ts
+├─ app/api/data/refresh-preview/route.ts
+├─ app/api/system/freshness/route.ts
+├─ lib/pipeline/
+│  ├─ pipeline-runner.ts
+│  ├─ normalize.ts
+│  ├─ validate.ts
+│  ├─ provider-registry.ts
+│  ├─ types.ts
+│  ├─ providers/
+│  │  ├─ twse-openapi-provider.ts
+│  │  ├─ csv-fallback-provider.ts
+│  │  └─ provider-interface.ts
+│  └─ calculators/
+│     ├─ market-snapshot-calculator.ts
+│     ├─ sector-snapshot-calculator.ts
+│     └─ freshness-calculator.ts
+├─ lib/db/
+│  ├─ supabase-server.ts
+│  └─ repositories.ts
+├─ database/
+│  └─ migration_phase11.sql
+├─ data/
+│  ├─ provider_registry.json
+│  ├─ stock_universe_tw_core.csv
+│  ├─ sector_mapping_tw.json
+│  ├─ sample_twse_stock_day_all.json
+│  └─ sample_normalized_prices_daily.json
+├─ outputs/
+│  ├─ sample_daily_refresh_result.json
+│  ├─ sample_data_quality_report.json
+│  └─ sample_freshness_payload.json
+├─ docs/
+│  ├─ PHASE_11_REAL_DATA_PIPELINE.md
+│  ├─ PROVIDER_STRATEGY.md
+│  ├─ DEPLOY_TO_VERCEL.md
+│  └─ FAILURE_MODES.md
+├─ api/
+│  └─ API_PHASE11.md
+├─ frontend-contracts/
+│  └─ phase11-contracts.ts
+├─ preview/
+│  └─ index.html
+└─ scripts/
+   └─ run-local-refresh-preview.mjs
+```
+
+## Environment variables
+
+```env
 DATA_ADAPTER_MODE=database
+MARKET_DATA_PROVIDER=twse_openapi
+SUPABASE_URL=
+SUPABASE_SERVICE_ROLE_KEY=
+CRON_SECRET=
+MARKET_SNAPSHOT_STALE_MINUTES=1440
+PRICE_DATA_STALE_MINUTES=1440
 ```
 
-after applying `database/migration_phase10.sql` and setting Supabase environment variables.
-
-## Useful checks
+## Local preview
 
 ```bash
-npm run check:env
-npm run check:deploy
+node scripts/run-local-refresh-preview.mjs
 ```
+
+## Vercel cron
+
+```txt
+GET /api/cron/daily-refresh
+Authorization: Bearer <CRON_SECRET>
+```
+
+## Notes
+
+Phase 11 does not turn the system into a trading recommendation product. It establishes a repeatable data update pipeline and health-check layer. All market conclusions should still pass through the analysis/report/backtest layers from Phase 3–6.

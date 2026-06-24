@@ -1,0 +1,113 @@
+{
+  "ok": true,
+  "providerId": "csv_fallback",
+  "market": "TW",
+  "startedAt": "2026-06-23T09:30:00+08:00",
+  "finishedAt": "2026-06-23T09:35:00+08:00",
+  "normalizedRows": 12,
+  "upsertedRows": 12,
+  "marketSnapshot": {
+    "market": "TW",
+    "snapshotDate": "2026-06-23",
+    "marketPhase": "重新擴張",
+    "pressureScore": 33.18,
+    "breadthScore": 83.33,
+    "riskAppetiteScore": 81.85,
+    "trendScore": 89.09,
+    "advancingCount": 10,
+    "decliningCount": 2,
+    "unchangedCount": 0,
+    "updatedAt": "2026-06-23T09:35:00+08:00"
+  },
+  "sectorSnapshots": [
+    {
+      "market": "TW",
+      "snapshotDate": "2026-06-23",
+      "sectorName": "散熱",
+      "avgChangePct": 3.5484,
+      "strengthScore": 100,
+      "constituentCount": 1,
+      "leadingTickers": [
+        "3017"
+      ],
+      "updatedAt": "2026-06-23T09:35:00+08:00"
+    },
+    {
+      "market": "TW",
+      "snapshotDate": "2026-06-23",
+      "sectorName": "工業電腦",
+      "avgChangePct": 1.6451,
+      "strengthScore": 74.68,
+      "constituentCount": 1,
+      "leadingTickers": [
+        "6166"
+      ],
+      "updatedAt": "2026-06-23T09:35:00+08:00"
+    },
+    {
+      "market": "TW",
+      "snapshotDate": "2026-06-23",
+      "sectorName": "電源能源",
+      "avgChangePct": 1.5748,
+      "strengthScore": 73.62,
+      "constituentCount": 1,
+      "leadingTickers": [
+        "2308"
+      ],
+      "updatedAt": "2026-06-23T09:35:00+08:00"
+    },
+    {
+      "market": "TW",
+      "snapshotDate": "2026-06-23",
+      "sectorName": "AI伺服器",
+      "avgChangePct": 0.9312,
+      "strengthScore": 63.97,
+      "constituentCount": 2,
+      "leadingTickers": [
+        "2382",
+        "2317"
+      ],
+      "updatedAt": "2026-06-23T09:35:00+08:00"
+    },
+    {
+      "market": "TW",
+      "snapshotDate": "2026-06-23",
+      "sectorName": "光通訊",
+      "avgChangePct": 0.7965,
+      "strengthScore": 61.95,
+      "constituentCount": 3,
+      "leadingTickers": [
+        "2455",
+        "3665",
+        "6859"
+      ],
+      "updatedAt": "2026-06-23T09:35:00+08:00"
+    },
+    {
+      "market": "TW",
+      "snapshotDate": "2026-06-23",
+      "sectorName": "半導體",
+      "avgChangePct": 0.6081,
+      "strengthScore": 59.12,
+      "constituentCount": 4,
+      "leadingTickers": [
+        "2330",
+        "2454",
+        "4991",
+        "6488"
+      ],
+      "updatedAt": "2026-06-23T09:35:00+08:00"
+    }
+  ],
+  "qualityReport": {
+    "providerId": "csv_fallback",
+    "market": "TW",
+    "checkedAt": "2026-06-23T09:35:00+08:00",
+    "rowCount": 12,
+    "validRowCount": 12,
+    "errorCount": 0,
+    "warningCount": 0,
+    "issues": []
+  },
+  "mode": "database"
+}

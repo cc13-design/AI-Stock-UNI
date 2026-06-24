@@ -1,0 +1,10 @@
+{
+  "providerId": "csv_fallback",
+  "market": "TW",
+  "checkedAt": "2026-06-23T09:35:00+08:00",
+  "rowCount": 12,
+  "validRowCount": 12,
+  "errorCount": 0,
+  "warningCount": 0,
+  "issues": []
+}

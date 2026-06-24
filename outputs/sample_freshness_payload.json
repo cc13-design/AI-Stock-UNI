@@ -1,0 +1,31 @@
+{
+  "ok": true,
+  "market": "TW",
+  "priceData": {
+    "status": "fresh",
+    "latestTradeDate": "2026-06-23",
+    "latestUpdatedAt": "2026-06-23T09:35:00+08:00",
+    "ageMinutes": 12,
+    "thresholdMinutes": 1440
+  },
+  "marketSnapshot": {
+    "status": "fresh",
+    "snapshotDate": "2026-06-23",
+    "latestUpdatedAt": "2026-06-23T09:35:00+08:00",
+    "ageMinutes": 12,
+    "thresholdMinutes": 1440
+  },
+  "sectorSnapshot": {
+    "status": "fresh",
+    "snapshotDate": "2026-06-23",
+    "latestUpdatedAt": "2026-06-23T09:35:00+08:00",
+    "ageMinutes": 12,
+    "thresholdMinutes": 1440
+  },
+  "lastJob": {
+    "status": "success",
+    "providerId": "csv_fallback",
+    "rowCount": 12,
+    "finishedAt": "2026-06-23T09:35:00+08:00"
+  }
+}

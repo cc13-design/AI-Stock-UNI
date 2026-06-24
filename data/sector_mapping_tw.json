@@ -1,0 +1,11 @@
+{
+  "market": "TW",
+  "sectors": [
+    { "name": "半導體", "primary_element": "火", "secondary_element": "金", "tickers": ["2330", "2454", "4991", "6488"] },
+    { "name": "散熱", "primary_element": "火", "secondary_element": "金", "tickers": ["3017"] },
+    { "name": "光通訊", "primary_element": "火", "secondary_element": "水", "tickers": ["2455", "3665", "6859"] },
+    { "name": "工業電腦", "primary_element": "火", "secondary_element": "金", "tickers": ["6166"] },
+    { "name": "AI伺服器", "primary_element": "火", "secondary_element": "金", "tickers": ["2382", "2317"] },
+    { "name": "電源能源", "primary_element": "火", "secondary_element": "土", "tickers": ["2308"] }
+  ]
+}

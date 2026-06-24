@@ -1,32 +1,26 @@
 {
-  "name": "ai-stock-universe-v2-phase10",
-  "version": "1.0.0",
+  "name": "ai-stock-universe-v2-phase11",
+  "version": "0.11.0",
   "private": true,
-  "description": "AI Stock Universe v2 Phase 10 - database, cron, deployment readiness, and adapter switching.",
+  "type": "module",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
-    "typecheck": "tsc --noEmit",
-    "check:env": "python scripts/check_env.py",
-    "check:deploy": "python scripts/deployment_checklist.py",
-    "db:schema": "echo \"Apply database/migration_phase10.sql to Supabase/PostgreSQL\""
+    "refresh:preview": "node scripts/run-local-refresh-preview.mjs"
   },
   "dependencies": {
-    "@supabase/supabase-js": "latest",
-    "@types/node": "latest",
-    "@types/react": "latest",
-    "@types/react-dom": "latest",
+    "@supabase/supabase-js": "^2.108.2",
+    "@tailwindcss/postcss": "^4.3.1",
     "next": "latest",
     "react": "latest",
     "react-dom": "latest",
-    "typescript": "latest"
+    "tailwindcss": "^4.3.1",
+    "zod": "latest"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4.3.1",
-    "autoprefixer": "latest",
-    "postcss": "latest",
-    "tailwindcss": "latest"
+    "@types/node": "latest",
+    "@types/react": "latest",
+    "typescript": "latest"
   }
 }

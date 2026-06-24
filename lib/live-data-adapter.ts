@@ -1,26 +1,20 @@
-import { fetchDailyPricesFromDatabase, fetchStocksFromDatabase } from "./repositories/stock-repository";
-import { fetchLatestMarketSnapshot } from "./repositories/market-repository";
-import { fetchDataFreshness } from "./repositories/freshness-repository";
+import { loadDailyPrices, loadStocks } from "@/lib/data-adapter";
 
-export const liveAdapterStatus = {
-  provider: "supabase-postgres-adapter",
-  mode: "database",
-  health: "configured",
-  notes: "Phase 10 adapter. Requires Supabase/PostgreSQL environment variables and migration_phase10.sql."
-};
-
-export async function loadLiveStocks(market = "TW") {
-  return fetchStocksFromDatabase(market);
+export async function loadLiveFreshness() {
+  return {
+    adapterMode: process.env.DATA_ADAPTER_MODE ?? "mock",
+    provider: process.env.MARKET_DATA_PROVIDER ?? "csv_fallback",
+    priceData: { status: "mock", latestDate: "2026-06-20", stale: false },
+    marketSnapshot: { status: "mock", latestDate: "2026-06-20", stale: false },
+    sectorSnapshot: { status: "mock", latestDate: "2026-06-20", stale: false },
+    checkedAt: new Date().toISOString()
+  };
 }
 
 export async function loadLiveDailyPrices(ticker?: string) {
-  return fetchDailyPricesFromDatabase(ticker);
+  return loadDailyPrices(ticker);
 }
 
-export async function loadLiveMarketSnapshot(market = "TW") {
-  return fetchLatestMarketSnapshot(market);
-}
-
-export async function loadLiveFreshness() {
-  return fetchDataFreshness();
+export async function loadLiveStocks(market = "TW") {
+  return loadStocks(market);
 }

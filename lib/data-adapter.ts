@@ -1,23 +1,22 @@
-import { integratedSnapshot, priceRows, stockRows } from "./mock-data";
+import { dailyPrices, integratedSnapshot, stocks } from "@/lib/mock-data";
 
-export const adapterStatus = {
-  provider: process.env.DATA_ADAPTER_MODE === "database" ? "supabase-postgres-adapter" : "mock-json-adapter",
-  mode: process.env.DATA_ADAPTER_MODE ?? "mock",
-  health: "ok",
-  lastRefresh: integratedSnapshot.asOf,
-  freshnessMinutes: 15,
-  notes: "Phase 10 supports mock and database modes. API routes can switch by DATA_ADAPTER_MODE."
-};
+export function adapterStatus() {
+  return {
+    mode: process.env.DATA_ADAPTER_MODE ?? "mock",
+    provider: process.env.MARKET_DATA_PROVIDER ?? "csv_fallback",
+    status: "ok",
+    updatedAt: new Date().toISOString()
+  };
+}
 
-export function loadIntegratedSnapshot() {
+export async function loadIntegratedSnapshot() {
   return integratedSnapshot;
 }
 
-export function loadStocks(market = "TW") {
-  return stockRows.filter((row) => row.market === market);
+export async function loadStocks(market = "TW") {
+  return stocks.filter((stock) => !market || stock.market === market);
 }
 
-export function loadDailyPrices(ticker?: string) {
-  if (!ticker) return priceRows;
-  return priceRows.filter((row) => row.ticker === ticker);
+export async function loadDailyPrices(ticker?: string) {
+  return ticker ? dailyPrices.filter((row) => row.ticker === ticker) : dailyPrices;
 }
